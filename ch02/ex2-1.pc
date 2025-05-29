@@ -1,0 +1,14 @@
+# 너비 우선 탐색: 깊게 보기 전에 넓게 보기
+
+run_bfs(maze,current_point,visited_points):
+  let q equal a new queue
+  push current_point to q
+  mark current_point as visited
+  while q is not empty:
+    if neighbor is not visited:
+      set neightbor parent as current_point
+      mark neighbor as visited
+      push neighbor to q
+      if value at neightbor is the goal:
+        return path using neighbor
+  return "No path to goal"
