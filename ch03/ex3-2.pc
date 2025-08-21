@@ -1,0 +1,18 @@
+# 적대적 탐색: 변화하는 환경에서 솔류션 찾기
+# 최소-최대 탐색: 행동 시뮬레이션과 최선의 미래 선택하기
+
+minmax(state,depth,min_or_max,last_move):
+  let current score equal state.get_score
+  if current_score is not equal to 0 or state.is_full or depth is equal to 0:
+    return new Move(last_move,current_score)
+  let best_score equal to min_or_max multiplied by -∞
+  let best_move = -1
+  for each possible choice (0 to 4 in a 5x4 board) as move:
+    let neighbor equal to a copy of state
+    execute current move on neighbor
+    let best_neighbor equal minmax(neighbor,depth -1,min_or_max * -1,move)
+    if (best_neighbor.score is greater than best_score and min_or_max is MAX)
+    of (best_neighbor.score is less than best_score and min_or_max is MIN):
+      let best_score = best_neighbor.score
+      let best_move = best_neighbor.move
+  return new Move(best_move,best_score)

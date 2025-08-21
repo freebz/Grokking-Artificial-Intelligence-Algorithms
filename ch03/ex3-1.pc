@@ -1,0 +1,33 @@
+# 정보 있는 검색: 지침이 있는 솔류션 찾기
+# A* 탐색
+
+run_astar(maze,root_point,visited_points):
+  let s equal a new stack
+  add root_point to s
+  while s is not empty:
+    pop s and let current_point the returned point
+    if current_point is not visited:
+      mark current_point as visited
+      if value at current_node is the goal:
+        return path using current_point
+      else:
+        add available cells north,east,and west to a list neighbors
+        for each neighbor in neighbors:
+          set neighbor parent as current_point
+          set neighbor cost as calculate_cost(current_point,neighbor)
+          push neighbor to s
+        sort s by cost ascending
+  return "No path to toal"
+
+
+
+calculate_cost(origin,target):
+  let distance_to_root equal length of path from origin to target
+  let cost_to_move equal get_move_cost(origin,target)
+  return distance_to_root + cost_to_move
+
+move_cost(origin,target):
+  if target is north or south of origin:
+    return 5
+  else:
+    return 1

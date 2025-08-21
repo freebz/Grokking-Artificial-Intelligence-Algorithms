@@ -1,0 +1,24 @@
+# 알파-베타 가지치기: 합리적인 경로만 탐색하여 최적화하기
+
+minmax_ab_pruning(state,depth,min_or_max,last_move,alpha,beta):
+  let current score equal state.get_score
+  if current_score is not equal to 0 or state.is_full or depth is equal to 0:
+    return new Move(last_move,current_score)
+  let best_score equal to min_or_max multiplied by -∞
+  let best_move = -1
+  for each possible choice (0 to 4 in a 5x4 board) as move:
+    let neighbor equal to a copy of state
+    execute current move on neighbor
+    let best_neighbor equal
+      minmax(neighbor,depth -1,min_or_max * -1,move,alpha,beta)
+    if (best_neighbor.score is greater than best_score and min_or_max is MAX)
+    of (best_neighbor.score is less than best_score and min_or_max is MIN):
+      let best_score = best_neighbor.score
+      let best_move = best_neighbor.move
+      if best_score >= alpha:
+        alpha = best_score
+      if best_score <= beta:
+        beta = best_score
+    if alpha >= beta:
+      break
+  return new Move(best_move,best_score)
