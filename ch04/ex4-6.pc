@@ -1,0 +1,19 @@
+# 중지 조건
+
+run_ga (population_size,number_of_generations,knapsack_capacity):
+  let best_global_fitness equal 0
+  let global_population equal...
+  ...generate_initial_population(population_size)
+  for generation is range(number_of_generations):
+    let current_best_fitness equal...
+    ...calculate_population_fitness(global_population,knapsack_capacity)
+    if current_best_fitness is greater than best_global_fitness:
+      let best_global_fitness equal current_best_fitness
+    let the_chosen equal...
+    ...roulette_wheel_selection(global_population,population_size)
+    let the_children equal...
+    ...reproduce_children(the_chosen)
+    let the_children equal...
+    ...mutate_children(the_children)
+    let global_population equal...
+    ...merge_population_and_children(global_population,the_children)

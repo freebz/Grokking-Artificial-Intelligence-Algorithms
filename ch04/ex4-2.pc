@@ -1,0 +1,15 @@
+# 모집단 내 개체 적합도 측정
+
+calculate_individual_fitness (individual,
+                             knapsack_items,
+                             knapsack_max_weight)
+  let total_weight equal 0
+  let total_value equal 0
+  for gene_index in range 0 to length of individual:
+    let current_bit equal individual[gene_index]
+    if current_bit equals 1:
+      add weight of knapsack_items[gene_index] to total_weight:
+      add value of knapsack_items[gene_index] to total_value
+  if total_weight is greater than knapsack_max_weight
+    return value as 0 since it exceeds the weight constraint
+  return total_value as individual fitness

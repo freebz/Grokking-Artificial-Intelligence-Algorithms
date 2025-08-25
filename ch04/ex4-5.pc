@@ -1,0 +1,9 @@
+# 이진 인코딩을 위한 비트 문자열 돌연변이
+
+mutate_individual (individual,chromosome_length)
+  let random_index equal a random number between 0 and chromosome_length
+  if gene at index random_index of individual is equal to 1:
+    let gene at index random_index of individual equal 0
+  else:
+    let gene at index random_index of individual equal 1
+  return individual

@@ -1,0 +1,19 @@
+# 룰렛 휠: 부모와 생존 개체 선택
+
+set_probabilities_of_population (population)
+  let total_fitness equal the sum of fitness of the population
+  for individual in population:
+    let the probability_of_selection of individual...
+        ...equal it:s fitness/total_fitness
+
+roulette_wheel_selection(population,number_of_selections):
+  let possible_probabilities equal
+      set_probabilities_of_population (population)
+  let slices equal empty array
+  let total equal 0
+  for i in range(0,number_of_selections):
+    append [i,total,total+possible_probabilities[i]]
+      to slices
+    total += possible_probabilities[i]
+  let spin equal random(0,1)
+  let result equal [slice for slice in slices if slice[1] < spin < slice[2]]

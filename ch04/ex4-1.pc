@@ -1,0 +1,11 @@
+# 솔루션 모집단 생성
+
+generate_initial_population (population_size, individual_size)
+  let population be an empty array
+  for individual in range 0 to population_size:
+    let current_individual be an empty array
+    for gene in range 0 to individual_size
+      let random_gene be 0 or 1 randomly
+      append random_gene to current_individual
+    append current_individual to population
+  return population

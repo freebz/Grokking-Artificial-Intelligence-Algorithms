@@ -1,0 +1,14 @@
+# 단일 점 교차: 각 부모로부터 한 부분씩 상속받기
+
+one_point_crossover (parent_a,parent_b,xover_point)
+  let children equal array
+
+  let child_1 equal genes 0 to xover_point from parent_a plus...
+  ...genes xover_point to parent_b length from parent_b
+  append child_1 to children
+
+  let child_2 equal genes 0 to xover_point from parent_b plus...
+  ...genes xover_point to parent_a length from parent_a
+  append child_2 to children
+
+  return children
