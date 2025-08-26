@@ -1,0 +1,37 @@
+# 상태 표현: 경로와 개미는 어떤 모습일까?
+
+let attraction_distances equal
+    [
+      [0,8,7,4,6,4],
+      [8,0,5,7,11,5],
+      [7,5,0,9,6,7],
+      [4,7,9,0,5,6],
+      [6,11,6,5,0,3],
+      [4,5,7,6,3,0],
+    ]
+
+
+
+Ant(attraction_count):
+  let ant.visited_attractions equal an empty array
+  append a random number between 0 and
+    (attraction_count - 1) to ant.visited_attractions
+
+
+
+Ant functions:
+  visit_attraction(pheromone_trails)
+  visit_random_attraction()
+  visit_probabilistic_attraction(pheromone_trails)
+  roulette_wheel_selection(probabilities)
+  get_distance_traveled()
+
+
+
+get_distance_traveled(ant):
+  let total_distance equal 0
+  for a in range(1, length of ant.visited_attractions):
+    total_distance += distance between ant.visited_attractions[a - 1] and
+                                       ant.visited_attractions[a]
+  
+  return total_distance

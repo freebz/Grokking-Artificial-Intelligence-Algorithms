@@ -1,0 +1,8 @@
+# 개미 모집단 설정
+
+setup_ants(attraction_count,number_of_ants_factor):
+  let number_of_ants equal round(attraction_count * number_of_ants_factor)
+  let ant_colony equal to an empty array
+  for i in range(0, number_of_ants):
+    append new Ant to ant_colony
+  return ant_colony

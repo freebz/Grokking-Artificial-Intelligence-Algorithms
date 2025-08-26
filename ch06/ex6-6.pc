@@ -1,0 +1,9 @@
+# 최적 솔루션 업데이트
+
+get_best(ant_population,previous_beat_ant):
+  let best_ant equal previous_best_ant
+  for ant in ant_population:
+    let distance_traveled equal ant.get_distance_traveled()
+    if distance_traveled < best_ant.best_distance:
+      let best_ant equal ant
+  return best_ant

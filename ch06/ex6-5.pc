@@ -1,0 +1,9 @@
+# 개미의 여행에 따른 페로몬 흔적 업데이트
+
+update=pheromones(evaporation_rate,pheromone_trails,attraction_count):
+  for x in range(0,attraction_count):
+    for y in range(0,attraction_count):
+      let phermone_trails[x][y] equal
+        pheromone_trails[x][y] * evaporation_rate
+      for ant in ant_colony:
+        pheromone_trails[x][y] += 1 / ant.get_distance_traveled()

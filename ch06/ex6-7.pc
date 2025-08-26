@@ -1,0 +1,12 @@
+# 중지 기준 결정
+
+solve(total_iterations,evaporation_rate,number_of_ants_factor,
+      attraction_count):
+  let pheromone_trails equal setup_pheromones()
+  let best_ant equal Nothing
+  for i in range(0,total_iterations):
+    move_ants(ant_colony)
+  update_pheromones(evaporation_rate,
+                    phermone_trails,
+                    attraction_count)
+  let best_ant equal get_best(ant_colony)

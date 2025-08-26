@@ -1,0 +1,36 @@
+# 휴리스틱에 의한 목적지 선택
+
+visit_probabilistic_attraction(pheromone_trails,attraction_count,ant
+                               alpha,beta):
+  let current_attraction equal ant.visited_attractions[-1]
+  let all_attractions equal range(0,attraction_count)
+  let possible_attractions equal ali_attractions - ant.visited_attractions
+
+  let possible_indexes equal array
+  let possible_probabilities equal empty array
+  let total_probabilities equal 0
+
+  for attraction in possible_attractions:
+    append attraction to possible_indexes
+    let pheromones_on_path equal
+      math.pow(pheromone_trails[current_attraction][attraction],alpha)
+    let probability equal pheromones_on_path * heuristic_for_path
+    append probability to total_probabilities
+    add probability to total_probabilities
+  let possible_probabilities equal [probability / total_probabilities
+    for probability in possible_probabilities]
+  return [possible_indexes,possible_probabilities]
+
+
+
+roulette_wheel_selection(possible_indexes,possible_probabilities,
+                         possible_attraction_count):
+  let slices equal empty array
+  let total equal 0
+  for i in range(0,possible_attraction_count):
+    append [possible_indexes[i].total,total+possible_probabilities[i]]
+      to slices
+    total += possible_probabilities[i];
+  let spin equal random(0,1)
+  let result equal [slice for slice in slices if slice[i] < spin <= slice[2]]
+  return result
