@@ -1,0 +1,9 @@
+# 입자 군집 최적화 수명 주기
+# 입자 모집단 초기화
+
+generate_swarm(number_of_particles):
+  let particles equal an empty list
+  for particle in range(number_of_particles)
+    append Particle(random(-10,10),random(-10, 10), INERTIA,
+                    COGNITIVE_CONSTANT,SOCIAL_CONSTANT) to particles
+  return particles

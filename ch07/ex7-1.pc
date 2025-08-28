@@ -1,0 +1,13 @@
+# 상태 표현: 입자는 어떤 모습일까?
+
+Particle(x,y,inertia,cognitive_constant,social_constant):
+  let particle.x equal to x
+  let particle.y equal to y
+  let particle.fitness equal to infinity
+  let particle.velocity equal to 0
+  let particle.best_x equal to x
+  let particle.best_y equal to y
+  let particle.best_fitness equal to infinity
+  let particle.inertia equal to inertia
+  let particle.cognitive_constant equal to cognitive_constant
+  let particle.social_constant equal to social_constant

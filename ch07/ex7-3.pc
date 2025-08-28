@@ -1,0 +1,25 @@
+# 각 입자의 적합도 계산
+
+calculate_fitness(x,y):
+  return power(x + 2 * y - 7,2)+power(2 * x + y - 5,2)
+
+
+
+update_fitness(x,y):
+  let particle.fitness equal the result of calculate_fitness(x,y)
+  if particle.fitness is less than particle.best_fitness:
+    let particle.best_fitness equal particle.fitness
+    let particle.best_x equal x
+    let particle.best_y equal y
+
+
+
+get_best(swarm):
+  let best_fitness equal infinity
+  let best_particle equal nothing
+  for particle in swarm:
+    update fitness of particle
+    if particle.fitness is less than best_fitness:
+      let best_fitness equal particle.fitness
+      let best_particle equal particle
+  return best_particle

@@ -1,0 +1,55 @@
+# 각 입자의 위치 업데이트
+
+calculate_inertia(inertia_constant,velocity):
+  return inertia_constant * current_velocity
+
+calculate_cognitive_acceleration(cognitive_constant):
+  return cognitive_constant * random number between 0 and 1
+
+calculate_social_acceleration(social_constant):
+  return social_constant * random number between 0 and 1
+
+calculate_distance(best_x,best_y,current_x,current_y):
+  return square_root(
+                power((best_x-current_x),2)+power((best_y-current_y),2)
+                    )
+
+
+
+calculate_cognitive(cognitive_constant,
+                    particle_best_x,particle_best_y
+                    particle_current_x,particle_current_y):
+  let acceleration equal cognative_acceleration(cognitive_constant)
+  let distance equal calculate_distance(particle_best_x,
+                                        particle_best_y
+                                        particle_current_x,
+                                        particle_current_y)
+
+
+
+calculate_social(social_constant,
+                 swarm_best_x,swarm_best_y
+                 particle_current_x,particle_current_y):
+  let acceleration equal social_acceleration(social_constant)
+  let distance equal calculate_distance(swarm_best_x,
+                                        swarm_best_y
+                                        particle_current_x,
+                                        particle_current_y)
+
+
+
+update_particle(cognitive_constant,social_constant,particle_velocity,
+                particle_best_x,particle_best_y,
+                swarm_best_x,swarm_best_y,
+                particle_current_x,particle_current_y)
+  let inertia equal calculate_inertia(inertia_constant,
+                                   particle_constant)
+  let cognitive equal calculate_cognitive(cognitive_constant,
+                                   particle_best_x,particle_best_y
+                                   particle_current_x,particle_current_y)
+  let social equal calculate_social(social_constant,
+                                   swarm_best_x,swarm_best_y
+                                   particle_current_x,particle_current_y)
+  let particle.velocity equal inertia + cognitive + social
+  let particle.x equal particle.x + velocity
+  let particle.y equal particle.y + velocity
