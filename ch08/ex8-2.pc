@@ -1,0 +1,74 @@
+# 의사 결정 트리 훈련
+
+find_unique_label_counts(examples):
+  let class_count equal empty map
+  for example in examples:
+    let label equal example['quality']
+    if label not in class_count:
+      let class_count[label] equal 0
+    class_count[label] equal class_count[label] + 1
+  return class_count
+
+
+
+split_examples(examples,question):
+  let examples_true equal empty array
+  let examples_false equal empty array
+  for example in examples:
+    if question.filter(example):
+      append example to examples_true
+    else:
+      append example to examples_false
+  return examples_true, examples_false
+
+
+
+calculate_gini(examples):
+  let label_counts equal find_unique_label_counts(examples)
+  let uncertainty equal 1
+  for label in label_counts:
+    let probability_of_label equal label_counts[label] / length(examples)
+    uncertainty equals uncertainty - probability_of_label ^ 2
+  return uncertainty
+
+
+
+calculate_information_gain(left,right,current_uncertainty):
+  let total equal length(left) + length(right)
+  let left_gini equal calculate_gini(left)
+  let left_entropy equal length(left) / total * left_gini
+  let right_gini equal calculate_gini(right)
+  let right_entropy equal length(right) /total * right_gini
+  let uncertainty_after equal left_entropy + right_entropy
+  let information_gain equal current_uncertainty - uncertainty_after
+  return information_gain
+
+
+
+find_best_split(examples,number_of_features):
+  let best_gain equal 0
+  let best_question equal None
+  let current_uncertainty equal calculate_gini(examples)
+  for feature_index in range(number_of_features):
+    let values equal [example[feature_index] for example in examples]
+    for value in values:
+      let question equal Question(feature_index,value)
+      let true_examples, false_examples equal
+        split_examples(examples,question)
+      if length(true_examples) != 0 or length(false_examples) != 0:
+        let gain equal calculate_information_gain
+            (true_examples,false_examples,current_uncertainty)
+        if gain >= best_gain:
+          best_gain, best_question equal gain,question
+  return best_gain,best_question
+
+
+
+build_tree(examples,number_of_features):
+  let gain,question equal find_best_split(examples,number_of_features)
+  if gain == 0:
+    return ExampleNode(examples)
+  let true_examples,false_examples equal split_examples(examples,question)
+  let true_branch equal build_tree(true_examples)
+  let false_bransh equal build_tree(false_examples)
+  return DecisionNode(question,true_branch,false_bransh)

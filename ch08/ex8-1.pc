@@ -1,0 +1,19 @@
+# 모델 훈련: 선형 회귀로 예측하기
+
+fit_regression_line(carats,prices):
+  let mean_X equal mean(carats)
+  let mean_Y equal mean(price)
+  let sum_x_squared equal 0
+  for i in range(n):
+    let ans equal (carats[i]-mean_X) ** 2
+    sum_x_squared equal sum_x_squared + ans
+  let sum_multiple equal 0
+  for i in range(n):
+    let ans equal (carats[i]-mean_X) * (price[i]-mean_Y)
+    sum_multiple equal sum_multiple + ans
+  let b1 equal sum_multiple / sum_x_squared
+  let b0 equal mean_Y - (b1 * mean_X)
+  let min_x equal min(carats)
+  let max_x equal max(carats)
+  let y1 equal b0 + b1 * min_x
+  let y2 equal b0 + b1 * max_x
