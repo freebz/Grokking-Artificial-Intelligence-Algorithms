@@ -1,0 +1,32 @@
+# 인공 신경망 정의
+
+FEATURE_MIN = [0,0,0,0]
+FEATURE_MAX = [128,10,360,400000]
+FEATURE_COUNT = 4
+
+scale_dataset(dataset,feature_count,feature_min,feature_max):
+  let scaled_data equal empty array
+  for data in dataset:
+    let example equal empty array
+    for i in range(0,feature_count):
+      append scale_dataset(data[i],feature_min[i],feature_max[i])
+        to example
+    append example to scaled_data
+  return scaled_data
+
+scale_data_feature(data,feature_min,feature_max):
+  return (data - feature_min) / (feature_max - feature_min)
+
+
+
+NeuralNetwork(features,labels,hidden_node_count):
+  let input equal features
+  let weights_input equal a random matrix,size:features * hidden_node_count
+  let hidden equal zero array,size:hidden_node_count
+  let weights_hidden equal a random matrix,size:hidden_node_count
+  let expected_output equal labels
+  let output equal zero array,size: length of labels
+
+let nn equal NeuralNetwork(scaled_feature_data,
+                          scaled_label_data,
+                          hidden_node_count)

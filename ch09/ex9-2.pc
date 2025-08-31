@@ -1,0 +1,20 @@
+# 순전파: 훈련된 인공 신경망 사용
+
+sigmoid(x):
+  return 1 / (1 + exp(-x))
+
+
+
+NeuralNetwork(features,labels,hidden_node_count):
+  let input equal features
+  let weights_input equal a random matrix,size:features * hidden_node_count
+  let hidden equal zero array,size:hidden_node_count
+  let weights_hidden equal a random matrix,size:hidden_node_count
+  let expected_output equal labels
+  let output equal zero array,size:length of labels
+
+forward_propagation():
+  let hidden_weighted_sum equal input • weights_input
+  let hidden equal sigmoid(hidden_weighted_sum)
+  let output_weighted_sum equal hidden • weights_hidden
+  let output equal sigmoid(output_weighted_sum)

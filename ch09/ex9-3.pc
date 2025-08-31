@@ -1,0 +1,39 @@
+# 역전파: 인공 신경망 훈련
+
+sigmoid(x):
+  return 1 / (1 + exp(-x))
+
+sigmoid_derivative(x):
+  return sigmoid(x) * (1 - sigmoid(x))
+
+
+
+NeuralNetwork(features,labels,hidden_node_count):
+  let input equal features
+  let weights_input equal a random matrix,size:features * hidden_node_count
+  let hidden equal zero array,size:hidden_node_count
+  let weights_hidden equal a random matrix,size:hidden_node_count
+  let expected_output equal labels
+  let output equal zero array,size:length of labels
+
+back_propagation():
+  let cost equal expected_output - output
+  let weights_hidden_update equal
+    input • (2 * cost * sigmoid_derivative(output))
+  let weights_input_update equal
+    input • (2 * cost * sigmoid_derivative(output) * weights_hidden)
+    * sigmoid_derivative(hidden)
+  let weights_hidden equal weights_hidden + weights_hidden_update
+  let weights_input equal weights_input + weights_input_update
+
+
+
+run_neural_network(epochs):
+  let scaled_feature_data equal
+    scale_dataset(feature_data,feature_count,features_min,features_max)
+  let nn equal NeuralNetwork(scaled_feature_data,
+                             scaled_label_data,
+                             hidden_node_count)
+  for epochs in range(epochs):
+    nn.forward_propagation()
+    nn.back_propagation()
