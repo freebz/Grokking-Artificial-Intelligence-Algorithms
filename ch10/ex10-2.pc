@@ -1,0 +1,32 @@
+# Q-러닝을 통한 시뮬레이션 훈련
+
+train_with_q_learning(observation_space,action_space,
+                     number_of_iterations,learning_rate,
+                     discount,chance_of_random_move):
+  let q_table equal a matrix of zeros[observation_space,action_space]
+  for i in range(number_of_iterations):
+    let simulator equal Simulator(DEFAULT_ROAD,DEFAULT_ROAD_SIZE_X,
+                                 DEFAULT_ROAD_SIZE_Y,DEFAULT_START_X,
+                                 DEFAULT_START_Y,DEFAULT_GOAL_X,
+                                 DEFAULT_GOAL_Y)
+    let state equal simulator get_state()
+    let done equal False
+    while not done:
+      if random.uniform(0,1) > chance_of_random_move:
+        let action equal get_random_move()
+      else:
+        let action max(q_table[state])
+        let reward equal simulator.move_agent(action)
+        let next_state equal simulator.get_state()
+        let done equal simulator.is_goal_achieved()
+
+        let current_value equal q_table[state,action]
+        let next_state_max_value equal max(q_table[next_state])
+
+        let new_value equal (1 - learning_rate) * current_value + learning_rate *
+                            (reward + discount * next_state_max_value)
+
+        let q_table[state,action] equal new_value
+        let state equal next_state
+
+  return q_table
